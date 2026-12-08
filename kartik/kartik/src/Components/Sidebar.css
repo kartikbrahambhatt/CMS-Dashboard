@@ -1,0 +1,401 @@
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.app-container {
+  position: relative;
+
+  display: flex;
+
+  width: 100%;
+  min-height: 100vh;
+}
+
+.sideBar {
+  position: fixed;
+
+  left: 0;
+  top: 0;
+
+  width: 230px;
+  height: 100vh;
+
+  box-sizing: border-box;
+
+  background-color: #001946;
+
+  color: #f2f1f1;
+
+  box-shadow:
+    2px 0 8px rgba(0, 0, 0, 0.12);
+
+  flex-shrink: 0;
+
+  display: flex;
+  flex-direction: column;
+
+  overflow-y: auto;
+
+  z-index: 10001;
+}
+
+
+/* =========================================
+   LOGO
+========================================= */
+
+.logoo {
+  width: 200px;
+  height: 40px;
+
+  margin: 0 auto;
+
+  padding: 9px;
+
+  box-sizing: content-box;
+
+  object-fit: contain;
+}
+
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+.sideBar::-webkit-scrollbar {
+  display: none;
+}
+
+.sideBar {
+  scrollbar-width: none;
+}
+
+
+/* =========================================
+   MAIN CONTENT SUPPORT
+========================================= */
+
+.main-content {
+  overflow-y: auto;
+
+  position: relative;
+
+  margin-left: 230px;
+
+  min-width: 0;
+}
+
+
+/* =========================================
+   ICON
+========================================= */
+
+.icon {
+  padding-right: 10px;
+  padding-top: 10px;
+}
+
+
+/* =========================================
+   DROPDOWN ARROW
+========================================= */
+
+.text-sm {
+  margin-left: 90px;
+}
+
+.text-sm:hover {
+  cursor: pointer;
+}
+
+
+/* =========================================
+   MENU
+========================================= */
+
+.content-list {
+  box-sizing: border-box;
+
+  width: 100%;
+
+  padding-top: 10px;
+
+  list-style: none;
+
+  font-size: 18px;
+
+  position: relative;
+
+  background-color: #001946;
+
+  display: flex;
+  flex-direction: column;
+
+  border: 1px solid transparent;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.menu-item {
+  color: #ffffff;
+
+  margin-bottom: 10px;
+
+  padding: 7px;
+}
+
+.menu-item a {
+  color: inherit;
+
+  text-decoration: none;
+}
+
+
+/* =========================================
+   MENU HOVER
+========================================= */
+
+.content-list:hover {
+  background-color: #f4f1e4;
+
+  border-color: #000000;
+
+  cursor: pointer;
+}
+
+.menu-item:hover {
+  background-color: #ffffff;
+
+  color: #000000;
+}
+
+.content-list:hover .menu-item {
+  background-color: #f4f1e4;
+
+  color: #000000;
+}
+
+
+/* =========================================
+   GOLD ACTIVE BAR
+========================================= */
+
+.content-list::after {
+  content: "";
+
+  position: absolute;
+
+  top: 0;
+  right: 0;
+
+  width: 6px;
+  height: 100%;
+
+  opacity: 0;
+
+  background-color: #ca9e0d;
+
+  transition: opacity 0.2s ease;
+}
+
+.content-list:hover::after {
+  opacity: 1;
+}
+
+.content-list.active {
+  background-color: #f4f1e4;
+
+  border-color: #000000;
+}
+
+.content-list.active::after {
+  opacity: 1;
+}
+
+.content-list.active .menu-item {
+  color: #000000;
+}
+
+
+/* =========================================
+   LOGOUT
+========================================= */
+
+.logout-wrapper {
+  position: relative;
+
+  display: inline-block;
+}
+
+.logout-dropdown {
+  position: absolute;
+
+  right: 0;
+  top: 30px;
+
+  width: max-content;
+
+  min-width: 100px;
+
+  box-sizing: border-box;
+
+  background-color: #ffffff;
+
+  border: 1px solid #dcdcdc;
+
+  padding: 10px;
+
+  border-radius: 6px;
+
+  font-size: 14px;
+
+  z-index: 999999;
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.logout-dropdown button {
+  width: 100%;
+
+  padding: 7px 10px;
+
+  background: none;
+
+  color: #333333;
+
+  border: none;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+.logout-dropdown button:hover {
+  color: #b13b3b;
+}
+
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+
+  .sideBar {
+    width: 200px;
+  }
+
+  .main-content {
+    margin-left: 200px;
+  }
+
+  .logoo {
+    width: 170px;
+  }
+
+  .content-list {
+    font-size: 16px;
+  }
+
+}
+
+
+/* =========================================
+   MOBILE SIDEBAR
+========================================= */
+
+@media (max-width: 600px) {
+
+  .sideBar {
+    position: relative;
+
+    width: 100%;
+    height: auto;
+
+    min-height: auto;
+
+    max-height: none;
+
+    overflow: visible;
+
+    display: block;
+
+    box-shadow:
+      0 3px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  .main-content {
+    width: 100%;
+
+    margin-left: 0;
+  }
+
+  .logoo {
+    display: block;
+
+    width: 170px;
+    height: 34px;
+
+    padding: 7px;
+  }
+
+  .content-list {
+    width: 100%;
+
+    padding-top: 0;
+
+    font-size: 14px;
+  }
+
+  .menu-item {
+    margin-bottom: 0;
+
+    padding: 9px 12px;
+  }
+
+  .icon {
+    padding-top: 0;
+
+    padding-right: 8px;
+  }
+
+  .text-sm {
+    margin-left: auto;
+
+    margin-right: 45px;
+  }
+
+  .content-list::after {
+    width: 4px;
+  }
+
+}
+
+
+/* =========================================
+   SMALL PHONES
+========================================= */
+
+@media (max-width: 400px) {
+
+  .logoo {
+    width: 145px;
+    height: 30px;
+  }
+
+  .content-list {
+    font-size: 13px;
+  }
+
+  .menu-item {
+    padding: 8px 10px;
+  }
+
+}

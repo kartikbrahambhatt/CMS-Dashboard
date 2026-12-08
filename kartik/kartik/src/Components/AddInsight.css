@@ -1,0 +1,716 @@
+/* =========================================
+   ADD / EDIT INSIGHT PAGE
+========================================= */
+
+.add-insight-page {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 5px 0 30px;
+}
+
+
+/* =========================================
+   TOP BACK BUTTON
+========================================= */
+
+.insight-back-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 8px;
+
+  margin-bottom: 18px;
+  padding: 9px 15px;
+
+  background: #ffffff;
+
+  color: #001946;
+
+  border: 1px solid #dcdcdc;
+  border-radius: 7px;
+
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 650;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.insight-back-button:hover {
+  background: #001946;
+  color: #ffffff;
+  border-color: #001946;
+
+  transform: translateX(-2px);
+}
+
+
+/* =========================================
+   MAIN FORM
+========================================= */
+
+.add-Insight-form {
+  width: 100%;
+  max-width: 1000px;
+
+  box-sizing: border-box;
+
+  margin: 0 auto;
+  padding: 30px;
+
+  background: #ffffff;
+
+  border: 1px solid #e4e4e4;
+  border-radius: 14px;
+
+  box-shadow:
+    0 8px 30px rgba(0, 25, 70, 0.08);
+
+  display: flex;
+  flex-direction: column;
+
+  gap: 0;
+}
+
+
+/* =========================================
+   FORM HEADER
+========================================= */
+
+.insight-form-header {
+  display: flex;
+  align-items: center;
+
+  gap: 15px;
+
+  padding-bottom: 22px;
+
+  border-bottom: 1px solid #eeeeee;
+
+  margin-bottom: 25px;
+}
+
+.insight-form-icon {
+  width: 48px;
+  height: 48px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: #001946;
+  color: #ca9e0d;
+
+  border-radius: 10px;
+
+  font-size: 20px;
+
+  box-shadow:
+    0 5px 15px rgba(0, 25, 70, 0.12);
+}
+
+.insight-form-eyebrow {
+  margin-bottom: 4px;
+
+  color: #ca9e0d;
+
+  font-size: 10px;
+  font-weight: 750;
+
+  letter-spacing: 1.3px;
+}
+
+.form-heading {
+  width: 100%;
+
+  margin: 0;
+
+  padding: 0;
+
+  color: #001946;
+
+  font-size: 24px;
+  font-weight: 700;
+
+  text-align: left;
+}
+
+.insight-form-subtitle {
+  margin: 5px 0 0;
+
+  color: #777777;
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   FORM SECTION
+========================================= */
+
+.insight-section {
+  width: 100%;
+
+  margin-bottom: 26px;
+}
+
+.insight-section-title {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  margin-bottom: 17px;
+
+  color: #001946;
+
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.insight-section-title svg {
+  color: #ca9e0d;
+
+  font-size: 13px;
+}
+
+
+/* =========================================
+   FORM ROW
+========================================= */
+
+.form-row {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 18px;
+
+  width: 100%;
+
+  margin-bottom: 0;
+}
+
+
+/* =========================================
+   FORM GROUP
+========================================= */
+
+.form-group {
+  display: flex;
+
+  flex-direction: column;
+
+  width: 100%;
+
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #001946;
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+
+/* =========================================
+   INPUT WRAPPER
+========================================= */
+
+.insight-input-wrapper {
+  position: relative;
+
+  width: 100%;
+}
+
+.insight-input-wrapper > svg {
+  position: absolute;
+
+  left: 13px;
+  top: 50%;
+
+  transform: translateY(-50%);
+
+  color: #ca9e0d;
+
+  font-size: 12px;
+
+  pointer-events: none;
+
+  z-index: 1;
+}
+
+.add-Insight-form input:not([type="file"]),
+.add-Insight-form select {
+  width: 100%;
+
+  min-height: 42px;
+
+  box-sizing: border-box;
+
+  padding: 11px 13px 11px 36px;
+
+  background: #fafafa;
+
+  color: #333333;
+
+  border: 1px solid #dcdcdc;
+
+  border-radius: 7px;
+
+  outline: none;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.add-Insight-form input:not([type="file"]):focus,
+.add-Insight-form select:focus {
+  background: #ffffff;
+
+  border-color: #ca9e0d;
+
+  box-shadow:
+    0 0 0 3px rgba(202, 158, 13, 0.12);
+}
+
+.add-Insight-form input::placeholder {
+  color: #999999;
+}
+
+
+/* =========================================
+   SELECT
+========================================= */
+
+.add-Insight-form select {
+  cursor: pointer;
+
+  appearance: auto;
+}
+
+
+/* =========================================
+   CATEGORY
+========================================= */
+
+.category-group {
+  width: 100%;
+
+  margin-bottom: 0;
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.description-group {
+  width: 100%;
+
+  display: flex;
+  flex-direction: column;
+
+  margin-bottom: 0;
+}
+
+.description-group > label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #001946;
+
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.editor-wrapper {
+  width: 100%;
+
+  box-sizing: border-box;
+}
+
+.description-group .tox-tinymce {
+  width: 100% !important;
+
+  border: 1px solid #dcdcdc !important;
+
+  border-radius: 7px !important;
+
+  overflow: hidden;
+}
+
+.description-group .tox-tinymce:focus-within {
+  border-color: #ca9e0d !important;
+
+  box-shadow:
+    0 0 0 3px rgba(202, 158, 13, 0.10);
+}
+
+
+/* =========================================
+   IMAGE SECTION
+========================================= */
+
+.image-group {
+  margin-bottom: 0;
+}
+
+.image-upload-box {
+  position: relative;
+
+  width: 100%;
+  min-height: 85px;
+
+  box-sizing: border-box;
+
+  display: flex;
+  align-items: center;
+
+  gap: 14px;
+
+  padding: 16px;
+
+  background: #fafafa;
+
+  border: 1px dashed #cfcfcf;
+
+  border-radius: 9px;
+
+  cursor: pointer;
+
+  overflow: hidden;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.image-upload-box:hover {
+  background: #faf9f4;
+
+  border-color: #ca9e0d;
+}
+
+.image-upload-icon {
+  flex-shrink: 0;
+
+  width: 38px;
+  height: 38px;
+
+  padding: 10px;
+
+  box-sizing: border-box;
+
+  background: #f4f1e4;
+
+  color: #ca9e0d;
+
+  border-radius: 8px;
+}
+
+.image-upload-content {
+  display: flex;
+  flex-direction: column;
+
+  gap: 4px;
+
+  min-width: 0;
+}
+
+.image-upload-title {
+  color: #001946;
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.image-upload-text {
+  color: #888888;
+
+  font-size: 11px;
+}
+
+.add-Insight-form input[type="file"] {
+  position: absolute;
+
+  inset: 0;
+
+  width: 100%;
+  height: 100%;
+
+  opacity: 0;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   CURRENT IMAGE
+========================================= */
+
+.current-image {
+  margin: 9px 0 0;
+
+  padding: 9px 11px;
+
+  background: #f4f1e4;
+
+  color: #806500;
+
+  border-radius: 6px;
+
+  font-size: 11px;
+
+  line-height: 1.5;
+}
+
+
+/* =========================================
+   BUTTON AREA
+========================================= */
+
+.form-buttons {
+  width: 100%;
+
+  display: flex;
+
+  justify-content: flex-end;
+  align-items: center;
+
+  gap: 10px;
+
+  margin-top: 5px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #eeeeee;
+}
+
+
+/* =========================================
+   COMMON BUTTON
+========================================= */
+
+.submit-btn,
+.cancel-btn {
+  min-height: 40px;
+
+  padding: 0 17px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 7px;
+
+  border-radius: 7px;
+
+  font-family: inherit;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.submit-btn svg,
+.cancel-btn svg {
+  font-size: 11px;
+}
+
+
+/* =========================================
+   CANCEL / BACK
+========================================= */
+
+.cancel-btn {
+  min-width: 100px;
+
+  background: #ffffff;
+
+  color: #666666;
+
+  border: 1px solid #d6d6d6;
+}
+
+.cancel-btn:hover {
+  background: #f4f1e4;
+
+  color: #001946;
+
+  border-color: #d5c99f;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   SUBMIT / UPDATE
+========================================= */
+
+.submit-btn {
+  min-width: 125px;
+
+  background: #001946;
+
+  color: #ffffff;
+
+  border: 1px solid #001946;
+}
+
+.submit-btn svg {
+  color: #ca9e0d;
+}
+
+.submit-btn:hover {
+  background: #ca9e0d;
+
+  color: #001946;
+
+  border-color: #ca9e0d;
+
+  transform: translateY(-1px);
+}
+
+.submit-btn:hover svg {
+  color: #001946;
+}
+
+
+/* =========================================
+   DISABLED
+========================================= */
+
+.submit-btn:disabled,
+.cancel-btn:disabled {
+  opacity: 0.6;
+
+  cursor: not-allowed;
+
+  transform: none;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+
+  .add-Insight-form {
+    padding: 25px;
+  }
+
+  .form-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+}
+
+
+@media (max-width: 650px) {
+
+  .add-insight-page {
+    padding-top: 0;
+  }
+
+  .add-Insight-form {
+    padding: 22px 18px;
+
+    border-radius: 11px;
+  }
+
+  .insight-back-button {
+    margin-bottom: 14px;
+  }
+
+  .insight-form-header {
+    align-items: flex-start;
+
+    gap: 11px;
+  }
+
+  .insight-form-icon {
+    width: 42px;
+    height: 42px;
+
+    font-size: 17px;
+  }
+
+  .form-heading {
+    font-size: 21px;
+  }
+
+  .insight-form-subtitle {
+    font-size: 11px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+
+    gap: 0;
+  }
+
+  .insight-section {
+    margin-bottom: 22px;
+  }
+
+  .form-buttons {
+    flex-direction: column;
+
+    align-items: stretch;
+  }
+
+  .submit-btn,
+  .cancel-btn {
+    width: 100%;
+  }
+
+}
+
+
+@media (max-width: 400px) {
+
+  .add-Insight-form {
+    padding: 18px 14px;
+  }
+
+  .insight-form-header {
+    flex-direction: column;
+  }
+
+  .insight-back-button {
+    width: 100%;
+  }
+
+}

@@ -1,0 +1,286 @@
+/* =========================================
+   ADD BLOG FORM
+========================================= */
+
+.add-blog-form {
+  width: 100%;
+  max-width: 850px;
+
+  margin: 0 auto;
+
+  padding: 30px 34px;
+
+  box-sizing: border-box;
+
+  background: white;
+
+  border: 1px solid #e0e5ec;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 8px 25px rgba(0, 25, 70, 0.07);
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 8px;
+}
+
+
+/* =========================================
+   FORM HEADER
+========================================= */
+
+.form-headingg {
+  margin: 0 0 20px !important;
+
+  padding-bottom: 17px;
+
+  border-bottom: 1px solid #e9edf2 !important;
+
+  color: #001946 !important;
+
+  text-align: left !important;
+
+  font-size: 23px;
+
+  font-weight: 750;
+}
+
+.form-headingg::before {
+  content: "BLOG MANAGEMENT";
+
+  display: block;
+
+  margin-bottom: 6px;
+
+  color: #ca9e0d;
+
+  font-size: 10px;
+
+  font-weight: 800;
+
+  letter-spacing: 1.4px;
+}
+
+
+/* =========================================
+   LABEL
+========================================= */
+
+.blogcontent,
+.blogcontent1 {
+  margin: 8px 0 2px;
+
+  color: #3d4758;
+
+  font-size: 12px;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   INPUT
+========================================= */
+
+.add-blog-form input[type="text"],
+.add-blog-form input[type="file"] {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 11px 13px;
+
+  border: 1px solid #dfe4eb;
+
+  border-radius: 8px;
+
+  background: #fafbfd;
+
+  color: #344055;
+
+  outline: none;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.add-blog-form input[type="text"] {
+  height: 43px;
+}
+
+.add-blog-form input:hover {
+  border-color: #c6cdd7;
+
+  background: white;
+}
+
+.add-blog-form input:focus {
+  border-color: #001946;
+
+  background: white;
+
+  box-shadow:
+    0 0 0 3px rgba(0, 25, 70, 0.07);
+}
+
+
+/* =========================================
+   FILE INPUT
+========================================= */
+
+.add-blog-form input[type="file"] {
+  padding: 9px;
+
+  cursor: pointer;
+}
+
+.add-blog-form input[type="file"]::file-selector-button {
+  margin-right: 10px;
+
+  padding: 7px 11px;
+
+  border: none;
+
+  border-radius: 6px;
+
+  background: #001946;
+
+  color: white;
+
+  font-family: inherit;
+
+  font-size: 11px;
+
+  font-weight: 600;
+
+  cursor: pointer;
+}
+
+
+/* =========================================
+   TINYMCE
+========================================= */
+
+.add-blog-form .tox-tinymce {
+  margin-top: 2px;
+
+  border: 1px solid #dfe4eb !important;
+
+  border-radius: 8px !important;
+
+  overflow: hidden;
+}
+
+.add-blog-form .tox-tinymce:focus-within {
+  border-color: #001946 !important;
+
+  box-shadow:
+    0 0 0 3px rgba(0, 25, 70, 0.07);
+}
+
+
+/* =========================================
+   BUTTON AREA
+========================================= */
+
+.form-buttonss {
+  width: 100%;
+
+  display: flex;
+
+  justify-content: flex-end;
+
+  margin-top: 13px;
+
+  padding-top: 17px;
+
+  border-top: 1px solid #edf0f4;
+}
+
+
+/* =========================================
+   SUBMIT BUTTON
+========================================= */
+
+.submit-btnn {
+  min-width: 150px;
+
+  min-height: 43px;
+
+  padding: 0 20px;
+
+  background-color: #001946;
+
+  color: white;
+
+  border: 1px solid #001946;
+
+  border-radius: 8px;
+
+  font-family: inherit;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.submit-btnn:hover {
+  background-color: #ca9e0d;
+
+  border-color: #ca9e0d;
+
+  color: #001946;
+
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 7px 16px rgba(202, 158, 13, 0.2);
+}
+
+.submit-btnn:active {
+  transform: translateY(0);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 700px) {
+  .add-blog-form {
+    padding: 22px;
+
+    border-radius: 12px;
+  }
+
+  .form-headingg {
+    font-size: 20px;
+  }
+
+  .form-buttonss {
+    justify-content: stretch;
+  }
+
+  .submit-btnn {
+    width: 100%;
+  }
+}

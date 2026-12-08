@@ -1,0 +1,440 @@
+.add-interview-page {
+  width: 100%;
+}
+
+/* ==============================
+   FORM
+============================== */
+
+.add-interview-form {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 30px;
+
+  background: white;
+
+  border: 1px solid #e4e4e4;
+  border-radius: 14px;
+
+  box-shadow: 0 8px 30px rgba(0, 25, 70, 0.08);
+}
+
+/* ==============================
+   HEADER
+============================== */
+
+.interview-form-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.interview-form-icon {
+  width: 55px;
+  height: 55px;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  flex-shrink: 0;
+
+  border-radius: 13px;
+
+  background: #001946;
+  color: #ca9e0d;
+
+  font-size: 21px;
+}
+
+.interview-form-eyebrow {
+  margin: 0 0 3px;
+
+  color: #ca9e0d;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  letter-spacing: 1.3px;
+}
+
+.form-heading {
+  margin: 0;
+
+  color: #001946;
+
+  font-size: 24px;
+  font-weight: 700;
+
+  text-align: left;
+}
+
+.interview-form-subtitle {
+  margin: 5px 0 0;
+
+  color: #777;
+
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.interview-form-divider {
+  width: 100%;
+  height: 1px;
+
+  margin: 24px 0;
+
+  background: #eeeeee;
+}
+
+/* ==============================
+   FORM SECTION
+============================== */
+
+.interview-form-section {
+  margin-bottom: 28px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+
+  margin-bottom: 15px;
+
+  color: #001946;
+
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.section-heading svg {
+  color: #ca9e0d;
+}
+
+/* ==============================
+   ROW
+============================== */
+
+.form-row {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 18px;
+
+  width: 100%;
+
+  margin-bottom: 18px;
+}
+
+.form-row:last-child {
+  margin-bottom: 0;
+}
+
+/* ==============================
+   FORM GROUP
+============================== */
+
+.form-group,
+.description-group,
+.image-upload-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.add-interview-form label {
+  display: block;
+
+  margin-bottom: 8px;
+
+  color: #001946;
+
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.add-interview-form label span {
+  margin-left: 3px;
+
+  color: #ca9e0d;
+}
+
+/* ==============================
+   INPUT
+============================== */
+
+.interview-input-wrapper {
+  position: relative;
+}
+
+.interview-input-wrapper svg {
+  position: absolute;
+
+  top: 50%;
+  left: 14px;
+
+  transform: translateY(-50%);
+
+  color: #ca9e0d;
+
+  font-size: 14px;
+
+  pointer-events: none;
+}
+
+.interview-input-wrapper input {
+  width: 100%;
+  box-sizing: border-box;
+
+  padding: 13px 15px 13px 42px;
+
+  background: #fafafa;
+
+  color: #333;
+
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+
+  outline: none;
+
+  font-size: 14px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.interview-input-wrapper input:focus {
+  background: white;
+
+  border-color: #ca9e0d;
+
+  box-shadow:
+    0 0 0 3px rgba(202, 158, 13, 0.12);
+}
+
+.interview-input-wrapper input::placeholder {
+  color: #aaa;
+}
+
+.interview-input-wrapper input:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   EDITOR
+============================== */
+
+.editor-wrapper {
+  width: 100%;
+
+  overflow: hidden;
+
+  border: 1px solid #dcdcdc;
+  border-radius: 8px;
+}
+
+.editor-wrapper:focus-within {
+  border-color: #ca9e0d;
+
+  box-shadow:
+    0 0 0 3px rgba(202, 158, 13, 0.10);
+}
+
+/* ==============================
+   IMAGE UPLOAD
+============================== */
+
+.image-upload-group {
+  width: 100%;
+}
+
+.file-upload-box {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  padding: 16px;
+
+  background: #fafafa;
+
+  border: 1px dashed #cfcfcf;
+  border-radius: 9px;
+
+  transition: all 0.2s ease;
+}
+
+.file-upload-box:hover {
+  background: #faf9f4;
+
+  border-color: #ca9e0d;
+}
+
+.file-upload-icon {
+  width: 40px;
+  height: 40px;
+
+  padding: 9px;
+  box-sizing: border-box;
+
+  flex-shrink: 0;
+
+  border-radius: 8px;
+
+  background: #f4f1e4;
+  color: #ca9e0d;
+}
+
+.file-upload-box input[type='file'] {
+  max-width: 100%;
+
+  color: #555;
+
+  font-size: 12px;
+}
+
+.file-upload-box p {
+  margin: 5px 0 0;
+
+  color: #999;
+
+  font-size: 11px;
+}
+
+.current-image-note {
+  margin-top: 8px;
+
+  padding: 9px 11px;
+
+  background: #f4f1e4;
+  color: #806500;
+
+  border-radius: 6px;
+
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+/* ==============================
+   BUTTONS
+============================== */
+
+.form-buttons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #eeeeee;
+}
+
+.submit-btn,
+.cancel-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  padding: 11px 18px;
+
+  border-radius: 7px;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  cursor: pointer;
+
+  transition: all 0.2s ease;
+}
+
+.submit-btn {
+  background: #001946;
+  color: white;
+
+  border: 1px solid #001946;
+}
+
+.submit-btn svg {
+  color: #ca9e0d;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: #ca9e0d;
+  color: #001946;
+
+  border-color: #ca9e0d;
+
+  transform: translateY(-1px);
+}
+
+.submit-btn:hover:not(:disabled) svg {
+  color: #001946;
+}
+
+.cancel-btn {
+  background: white;
+  color: #666;
+
+  border: 1px solid #d6d6d6;
+}
+
+.cancel-btn:hover:not(:disabled) {
+  background: #f4f1e4;
+  color: #001946;
+
+  border-color: #d5c99f;
+}
+
+.submit-btn:disabled,
+.cancel-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ==============================
+   RESPONSIVE
+============================== */
+
+@media (max-width: 700px) {
+
+  .add-interview-form {
+    padding: 22px 18px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .interview-form-header {
+    align-items: flex-start;
+  }
+
+  .interview-form-icon {
+    width: 48px;
+    height: 48px;
+  }
+
+  .form-heading {
+    font-size: 20px;
+  }
+
+  .file-upload-box {
+    align-items: flex-start;
+  }
+
+  .form-buttons {
+    flex-direction: column-reverse;
+  }
+
+  .submit-btn,
+  .cancel-btn {
+    width: 100%;
+  }
+}

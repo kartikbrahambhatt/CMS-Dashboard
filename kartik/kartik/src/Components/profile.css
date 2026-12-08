@@ -1,0 +1,437 @@
+/* =========================================
+   PROFILE WRAPPER
+========================================= */
+
+.profile-wrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  z-index: 99999;
+}
+
+
+/* =========================================
+   PROFILE BUTTON
+========================================= */
+
+.profile-button {
+  width: 40px;
+  height: 40px;
+
+  padding: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: 2px solid transparent;
+  border-radius: 50%;
+
+  background: transparent;
+  color: #001946;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+
+  outline: none;
+}
+
+.profile-button:hover {
+  background-color: #f4f1e4;
+  border-color: #ca9e0d;
+  transform: translateY(-1px);
+}
+
+.profile-button-active {
+  background-color: #f4f1e4;
+  border-color: #ca9e0d;
+}
+
+
+/* =========================================
+   DEFAULT USER ICON
+========================================= */
+
+.profile-icon {
+  width: 21px;
+  height: 21px;
+  color: #001946;
+}
+
+
+/* =========================================
+   PROFILE IMAGE - HEADER
+========================================= */
+
+.profile-icon-image {
+  width: 36px;
+  height: 36px;
+
+  object-fit: cover;
+
+  border-radius: 50%;
+
+  display: block;
+}
+
+
+/* =========================================
+   PROFILE POPUP
+========================================= */
+
+.profile-popup {
+  position: absolute;
+
+  top: calc(100% + 12px);
+  right: 0;
+
+  width: 310px;
+
+  padding: 0;
+
+  background: #ffffff;
+
+  border: 1px solid #dfe3ea;
+  border-radius: 14px;
+
+  box-shadow:
+    0 14px 35px rgba(0, 25, 70, 0.15),
+    0 3px 10px rgba(0, 0, 0, 0.06);
+
+  z-index: 999999;
+
+  overflow: hidden;
+
+  animation: profilePopupOpen 0.18s ease-out;
+}
+
+/* =========================================
+   POPUP ANIMATION
+========================================= */
+
+@keyframes profilePopupOpen {
+  from {
+    opacity: 0;
+    transform: translateY(-7px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================
+   SMALL ARROW
+========================================= */
+
+.profile-popup::before {
+  content: "";
+
+  position: absolute;
+
+  top: -7px;
+  right: 14px;
+
+  width: 13px;
+  height: 13px;
+
+  background: #001946;
+
+  transform: rotate(45deg);
+
+  border-left: 1px solid #001946;
+  border-top: 1px solid #001946;
+}
+
+
+/* =========================================
+   PROFILE HEADER
+========================================= */
+
+.profile-header {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+
+  padding: 20px;
+
+  background: #001946;
+
+  color: white;
+}
+
+
+/* =========================================
+   PROFILE AVATAR
+========================================= */
+
+.profile-avatar {
+  width: 58px;
+  height: 58px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 50%;
+
+  background: #f4f1e4;
+
+  border: 3px solid rgba(202, 158, 13, 0.85);
+
+  color: #001946;
+
+  overflow: hidden;
+
+  font-size: 24px;
+}
+
+.profile-avatar img {
+  width: 100%;
+  height: 100%;
+
+  object-fit: cover;
+}
+
+
+/* =========================================
+   PROFILE HEADER INFO
+========================================= */
+
+.profile-header-info {
+  min-width: 0;
+
+  margin-left: 14px;
+}
+
+.profile-header-info h3 {
+  margin: 0;
+
+  color: white;
+
+  font-size: 17px;
+  font-weight: 700;
+
+  line-height: 1.3;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* =========================================
+   PROFILE ROLE
+========================================= */
+
+.profile-role {
+  display: flex;
+  align-items: center;
+
+  gap: 6px;
+
+  margin-top: 6px;
+
+  color: #d9bf62;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.profile-role svg {
+  font-size: 11px;
+}
+
+
+/* =========================================
+   DIVIDER
+========================================= */
+
+.profile-divider {
+  height: 1px;
+
+  margin: 0;
+
+  background: #e9ecf1;
+}
+
+
+/* =========================================
+   PROFILE DETAILS
+========================================= */
+
+.profile-details {
+  padding: 15px 18px 10px;
+}
+
+
+/* =========================================
+   DETAIL ROW
+========================================= */
+
+.profile-detail {
+  display: flex;
+  align-items: center;
+
+  padding: 9px 2px;
+
+  min-width: 0;
+}
+
+
+/* =========================================
+   DETAIL ICON
+========================================= */
+
+.detail-icon {
+  width: 34px;
+  height: 34px;
+
+  flex-shrink: 0;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 8px;
+
+  background: #f3f5f8;
+
+  color: #001946;
+
+  font-size: 13px;
+}
+
+
+/* =========================================
+   DETAIL CONTENT
+========================================= */
+
+.detail-content {
+  min-width: 0;
+
+  margin-left: 11px;
+}
+
+.detail-content span {
+  display: block;
+
+  margin-bottom: 2px;
+
+  color: #9299a8;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+
+  letter-spacing: 0.7px;
+}
+
+.detail-content p {
+  max-width: 215px;
+
+  margin: 0;
+
+  color: #39445a;
+
+  font-size: 13px;
+  font-weight: 600;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+
+/* =========================================
+   ACCOUNT STATUS
+========================================= */
+
+.profile-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  margin: 5px 18px 18px;
+
+  padding: 11px 13px;
+
+  background: #f7f9fb;
+
+  border: 1px solid #e4e8ee;
+
+  border-radius: 8px;
+}
+
+
+/* =========================================
+   STATUS LEFT
+========================================= */
+
+.status-left {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+
+  color: #4e596c;
+
+  font-size: 12px;
+  font-weight: 600;
+}
+
+
+/* =========================================
+   STATUS DOT
+========================================= */
+
+.profile-status-dot {
+  color: #35a854;
+
+  font-size: 8px;
+
+  filter: drop-shadow(
+    0 0 3px rgba(53, 168, 84, 0.35)
+  );
+}
+
+
+/* =========================================
+   STATUS TEXT
+========================================= */
+
+.status-text {
+  color: #35a854;
+
+  font-size: 10px;
+  font-weight: 800;
+
+  letter-spacing: 0.7px;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 500px) {
+  .profile-popup {
+    width: 280px;
+
+    right: -8px;
+  }
+
+  .detail-content p {
+    max-width: 185px;
+  }
+}

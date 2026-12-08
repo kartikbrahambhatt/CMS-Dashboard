@@ -1,0 +1,558 @@
+/* =========================================
+   ALL INSIGHTS PAGE
+========================================= */
+
+.all-Insights-container {
+  width: 100%;
+  min-height: calc(100vh - 80px);
+
+  box-sizing: border-box;
+
+  padding: 30px 35px 45px;
+
+  background: #f6f8fc;
+}
+
+
+/* =========================================
+   PAGE HEADER
+========================================= */
+
+.all-Insights-container > h2 {
+  margin: 0 0 22px;
+
+  color: #001946;
+
+  font-size: 28px;
+  font-weight: 750;
+}
+
+
+/* =========================================
+   INSIGHTS TABLE
+========================================= */
+
+.Insights-table {
+  width: 100%;
+
+  border-collapse: separate;
+  border-spacing: 0;
+
+  background: white;
+
+  border: 1px solid #e0e5ec;
+  border-radius: 13px;
+
+  overflow: hidden;
+
+  box-shadow:
+    0 6px 20px rgba(0, 25, 70, 0.06);
+}
+
+
+/* =========================================
+   TABLE HEADER + CELLS
+========================================= */
+
+.Insights-table th,
+.Insights-table td {
+  padding: 15px 18px;
+
+  text-align: left;
+
+  border-bottom: 1px solid #edf0f4;
+}
+
+.Insights-table th {
+  background: #001946;
+
+  color: white;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.Insights-table td {
+  color: #505a6b;
+
+  font-size: 13px;
+}
+
+
+/* =========================================
+   TABLE HEADER RADIUS
+========================================= */
+
+.Insights-table th:first-child {
+  border-radius: 12px 0 0 0;
+}
+
+.Insights-table th:last-child {
+  border-radius: 0 12px 0 0;
+}
+
+
+/* =========================================
+   TABLE ROW
+========================================= */
+
+.Insights-table tbody tr {
+  background: white;
+
+  transition:
+    background-color 0.2s ease;
+}
+
+.Insights-table tbody tr:hover {
+  background: #faf9f4;
+}
+
+.Insights-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+
+/* =========================================
+   SERIAL NUMBER
+========================================= */
+
+.Insights-table td:first-child {
+  width: 90px;
+
+  color: #001946;
+
+  font-weight: 700;
+}
+
+
+/* =========================================
+   AUTHOR NAME
+========================================= */
+
+.Insights-table td:nth-child(2) {
+  color: #001946;
+
+  font-size: 14px;
+
+  font-weight: 650;
+}
+
+
+/* =========================================
+   ACTION COLUMN
+========================================= */
+
+.Insights-table td:last-child {
+  width: 260px;
+}
+
+
+/* =========================================
+   COMMON ACTION BUTTONS
+========================================= */
+
+.Insights-table .view-button,
+.Insights-table .edit-button,
+.Insights-table .delete-button {
+  width: auto;
+
+  min-width: 70px;
+  min-height: 34px;
+
+  margin: 0;
+  padding: 0 10px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  gap: 5px;
+
+  box-sizing: border-box;
+
+  border-radius: 7px;
+
+  font-family: inherit;
+
+  font-size: 10px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+
+/* =========================================
+   VIEW BUTTON
+========================================= */
+
+.Insights-table .view-button {
+  background: #f8f6ed !important;
+
+  border: 1px solid #e9dfba !important;
+
+  color: #8e7110 !important;
+
+  margin-right: 7px;
+}
+
+.Insights-table .view-button:hover {
+  background: #ca9e0d !important;
+
+  border-color: #ca9e0d !important;
+
+  color: #001946 !important;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   EDIT BUTTON
+========================================= */
+
+.Insights-table .edit-button {
+  background: #f1f4f8 !important;
+
+  border: 1px solid #dce2e9 !important;
+
+  color: #001946 !important;
+
+  margin-right: 7px;
+}
+
+.Insights-table .edit-button:hover {
+  background: #001946 !important;
+
+  border-color: #001946 !important;
+
+  color: #ffffff !important;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   DELETE BUTTON
+========================================= */
+
+.Insights-table .delete-button {
+  background: #fff4f4 !important;
+
+  border: 1px solid #f0d4d4 !important;
+
+  color: #b13b3b !important;
+}
+
+.Insights-table .delete-button:hover {
+  background: #b13b3b !important;
+
+  border-color: #b13b3b !important;
+
+  color: #ffffff !important;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   EMPTY STATE
+========================================= */
+
+.all-Insights-container > p {
+  min-height: 250px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  margin: 0;
+
+  padding: 30px;
+
+  background: white;
+
+  border: 1px dashed #d5dae2;
+
+  border-radius: 13px;
+
+  color: #8b93a1;
+
+  font-size: 14px;
+
+  text-align: center;
+}
+
+
+/* =========================================
+   INSIGHT DETAIL CARD
+========================================= */
+
+.Insight-detail-card {
+  width: 100%;
+
+  box-sizing: border-box;
+
+  padding: 30px;
+
+  background: white;
+
+  border: 1px solid #e0e5ec;
+
+  border-radius: 15px;
+
+  box-shadow:
+    0 8px 25px rgba(0, 25, 70, 0.08);
+}
+
+
+/* =========================================
+   DETAIL CONTENT
+========================================= */
+
+.Insight-detail-content {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 20px;
+}
+
+@media (min-width: 768px) {
+  .Insight-detail-content {
+    flex-direction: row;
+
+    align-items: flex-start;
+  }
+}
+
+
+/* =========================================
+   DETAIL TEXT
+========================================= */
+
+.Insight-text-details {
+  flex: 1;
+}
+
+.Insight-detail-card h2 {
+  margin: 0 0 15px;
+
+  color: #001946;
+
+  font-size: 25px;
+  font-weight: 750;
+}
+
+.Insight-detail-card p {
+  margin: 0 0 10px;
+
+  color: #555;
+
+  font-size: 14px;
+
+  line-height: 1.6;
+}
+
+.Insight-detail-card strong {
+  color: #001946;
+}
+
+
+/* =========================================
+   DETAIL LINK
+========================================= */
+
+.Insight-detail-card a {
+  color: #ca9e0d;
+
+  text-decoration: none;
+}
+
+.Insight-detail-card a:hover {
+  text-decoration: underline;
+}
+
+
+/* =========================================
+   DETAIL IMAGE
+========================================= */
+
+.Insight-image-container-right {
+  flex-shrink: 0;
+
+  margin-left: 20px;
+
+  text-align: center;
+}
+
+.Insight-detail-image-passport {
+  width: 150px;
+  height: 150px;
+
+  object-fit: cover;
+
+  border-radius: 12px;
+
+  border: 3px solid #f4f1e4;
+
+  box-shadow:
+    0 5px 15px rgba(0, 25, 70, 0.08);
+}
+
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.Insight-description {
+  margin-top: 20px;
+
+  padding: 22px;
+
+  background: #faf9f4;
+
+  border: 1px solid #ece8d9;
+
+  border-radius: 10px;
+}
+
+.Insight-description h3 {
+  margin: 0 0 12px;
+
+  color: #001946;
+
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.Insight-description > div {
+  color: #555;
+
+  font-size: 14px;
+
+  line-height: 1.7;
+}
+
+
+/* =========================================
+   DETAIL BACK BUTTON CONTAINER
+========================================= */
+
+.button-bottom-right-container {
+  display: flex;
+
+  justify-content: flex-end;
+
+  margin-top: 22px;
+
+  padding-top: 20px;
+
+  border-top: 1px solid #edf0f4;
+}
+
+
+/* =========================================
+   BACK BUTTON
+========================================= */
+
+.back-button {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  padding: 10px 16px;
+
+  background: #001946;
+
+  color: white;
+
+  border: 1px solid #001946;
+
+  border-radius: 7px;
+
+  font-family: inherit;
+
+  font-size: 12px;
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.back-button:hover {
+  background: #ca9e0d;
+
+  border-color: #ca9e0d;
+
+  color: #001946;
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+  .all-Insights-container {
+    padding: 25px;
+  }
+
+  .Insights-table {
+    display: block;
+
+    overflow-x: auto;
+
+    white-space: nowrap;
+  }
+}
+
+
+@media (max-width: 700px) {
+  .all-Insights-container {
+    padding: 20px;
+  }
+
+  .all-Insights-container > h2 {
+    font-size: 24px;
+  }
+
+  .Insight-detail-card {
+    padding: 22px;
+  }
+
+  .Insight-image-container-right {
+    margin-left: 0;
+
+    width: 100%;
+  }
+
+  .Insight-detail-image-passport {
+    width: 130px;
+    height: 130px;
+  }
+
+  .button-bottom-right-container {
+    justify-content: stretch;
+  }
+
+  .back-button {
+    width: 100%;
+  }
+}

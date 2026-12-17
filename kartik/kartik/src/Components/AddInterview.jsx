@@ -11,6 +11,11 @@ import {
   FaSave,
   FaPlus
 } from 'react-icons/fa';
+import {
+  getAuthHeaders,
+  getRoleDeniedMessage,
+  hasPermission
+} from '../utils/rbac';
 
 function AddInterview({
   existingInterview,
@@ -83,6 +88,16 @@ function AddInterview({
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    const action = existingInterview ? 'edit' : 'create';
+    if (!hasPermission(action)) {
+      alert(
+        getRoleDeniedMessage(
+          existingInterview ? 'edit interviews' : 'create interviews'
+        )
+      );
+      return;
+    }
+
     const {
       Name,
       CompanyName,
@@ -140,6 +155,7 @@ function AddInterview({
 
       const response = await fetch(url, {
         method,
+        headers: getAuthHeaders(),
         body: dataToSend
       });
 
@@ -381,7 +397,7 @@ function AddInterview({
             <div className="editor-wrapper">
 
               <Editor
-                apiKey="k1qvo3lhodr069d0svk11nwg850yqjt6gmdutf5b6l7ng1of"
+                apiKey={process.env.REACT_APP_TINYMCE_API_KEY}
                 init={{
                   height: 300,
                   menubar: false,

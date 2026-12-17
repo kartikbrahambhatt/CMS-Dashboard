@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import DOMPurify from 'dompurify';
 import './AllInterviews.css';
 import AddInterview from './AddInterview';
 import {
@@ -12,6 +13,11 @@ import {
   FaUserTie,
   FaExternalLinkAlt
 } from 'react-icons/fa';
+import {
+  getAuthHeaders,
+  getRoleDeniedMessage,
+  hasPermission
+} from '../utils/rbac';
 
 function AllInterviews() {
   const [interviews, setInterviews] = useState([]);
@@ -60,6 +66,10 @@ function AllInterviews() {
   }, []);
 
   const handleAdd = () => {
+    if (!hasPermission('create')) {
+      alert(getRoleDeniedMessage('create interviews'));
+      return;
+    }
     setSelectedInterview(null);
     setEditInterviewData(null);
     setShowAddForm(true);
@@ -72,6 +82,10 @@ function AllInterviews() {
   };
 
   const handleEdit = (interview) => {
+    if (!hasPermission('edit')) {
+      alert(getRoleDeniedMessage('edit interviews'));
+      return;
+    }
     setEditInterviewData(interview);
     setSelectedInterview(null);
     setShowAddForm(true);
@@ -91,6 +105,11 @@ function AllInterviews() {
   };
 
   const handleDelete = async (id) => {
+    if (!hasPermission('delete')) {
+      alert(getRoleDeniedMessage('delete interviews'));
+      return;
+    }
+
     const confirmDelete = window.confirm(
       'Are you sure you want to delete this interview?'
     );
@@ -101,12 +120,16 @@ function AllInterviews() {
       const res = await fetch(
         `${API_URL}/api/interviews/${id}`,
         {
-          method: 'DELETE'
+          method: 'DELETE',
+          headers: getAuthHeaders()
         }
       );
 
+      const data = await res.json();
+
       if (!res.ok) {
-        throw new Error('Delete failed');
+        alert(data.message || data.error || 'Delete failed!');
+        return;
       }
 
       alert('Interview deleted successfully!');
@@ -120,10 +143,12 @@ function AllInterviews() {
   const stripHtml = (html) => {
     if (!html) return '';
 
-    const temp = document.createElement('div');
-    temp.innerHTML = html;
+    const doc = new DOMParser().parseFromString(
+      DOMPurify.sanitize(html),
+      'text/html'
+    );
 
-    return temp.textContent || temp.innerText || '';
+    return doc.body.textContent || '';
   };
 
   return (
@@ -257,7 +282,7 @@ function AllInterviews() {
               <div
                 className="description-content"
                 dangerouslySetInnerHTML={{
-                  __html: selectedInterview.Description
+                  __html: DOMPurify.sanitize(selectedInterview.Description || '')
                 }}
               />
 

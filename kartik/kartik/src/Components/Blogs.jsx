@@ -11,6 +11,11 @@ import {
 
 import './Blogs.css';
 import AddBlog from './Addblog';
+import {
+  getAuthHeaders,
+  getRoleDeniedMessage,
+  hasPermission
+} from '../utils/rbac';
 
 function Blogs() {
   const [showForm, setShowForm] = useState(false);
@@ -57,6 +62,10 @@ function Blogs() {
   }, []);
 
   const handleAddBlog = () => {
+    if (!hasPermission('create')) {
+      alert(getRoleDeniedMessage('create blogs'));
+      return;
+    }
     setShowForm(true);
     setEditBlog(null);
     setViewBlog(null);
@@ -69,6 +78,11 @@ function Blogs() {
   };
 
   const handleDelete = async (id) => {
+    if (!hasPermission('delete')) {
+      alert(getRoleDeniedMessage('delete blogs'));
+      return;
+    }
+
     const confirmDelete = window.confirm(
       'Are you sure you want to delete this blog?'
     );
@@ -80,14 +94,17 @@ function Blogs() {
         `${API_URL}/api/blogs/${id}`,
         {
           method: 'DELETE',
+          headers: getAuthHeaders(),
         }
       );
+
+      const data = await res.json();
 
       if (res.ok) {
         alert('Blog deleted successfully!');
         fetchBlogs();
       } else {
-        alert('Failed to delete blog.');
+        alert(data.message || data.error || 'Failed to delete blog.');
       }
     } catch (err) {
       console.error('Delete error:', err);
@@ -96,6 +113,10 @@ function Blogs() {
   };
 
   const handleEdit = (blog) => {
+    if (!hasPermission('edit')) {
+      alert(getRoleDeniedMessage('edit blogs'));
+      return;
+    }
     setEditBlog(blog);
     setShowForm(true);
     setViewBlog(null);

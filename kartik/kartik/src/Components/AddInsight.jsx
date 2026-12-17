@@ -10,6 +10,11 @@ import {
   FaSave
 } from 'react-icons/fa';
 import './AddInsight.css';
+import {
+  getAuthHeaders,
+  getRoleDeniedMessage,
+  hasPermission
+} from '../utils/rbac';
 
 function AddInsight({
   existingInsight,
@@ -109,6 +114,16 @@ function AddInsight({
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    const action = existingInsight ? 'edit' : 'create';
+    if (!hasPermission(action)) {
+      alert(
+        getRoleDeniedMessage(
+          existingInsight ? 'edit insights' : 'create insights'
+        )
+      );
+      return;
+    }
+
     const {
       AuthorName,
       Title,
@@ -163,6 +178,7 @@ function AddInsight({
 
       const response = await fetch(url, {
         method,
+        headers: getAuthHeaders(),
         body: dataToSend
       });
 
@@ -384,7 +400,7 @@ function AddInsight({
             <div className="editor-wrapper">
 
               <Editor
-                apiKey="k1qvo3lhodr069d0svk11nwg850yqjt6gmdutf5b6l7ng1of"
+                apiKey={process.env.REACT_APP_TINYMCE_API_KEY}
                 init={{
                   height: 250,
                   menubar: false,

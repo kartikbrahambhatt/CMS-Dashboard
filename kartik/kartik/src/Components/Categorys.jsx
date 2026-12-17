@@ -8,6 +8,11 @@ import {
   FaTags,
   FaCalendarAlt
 } from 'react-icons/fa';
+import {
+  getAuthHeaders,
+  getRoleDeniedMessage,
+  hasPermission
+} from '../utils/rbac';
 
 function Category() {
   const [showForm, setShowForm] = useState(false);
@@ -42,6 +47,10 @@ function Category() {
   }, []);
 
   const handleAddCategory = () => {
+    if (!hasPermission('create')) {
+      alert(getRoleDeniedMessage('create categories'));
+      return;
+    }
     setEditCategory(null);
     setShowForm(true);
   };
@@ -58,11 +67,20 @@ function Category() {
   };
 
   const handleEdit = (category) => {
+    if (!hasPermission('edit')) {
+      alert(getRoleDeniedMessage('edit categories'));
+      return;
+    }
     setEditCategory(category);
     setShowForm(true);
   };
 
   const handleDelete = async (id) => {
+    if (!hasPermission('delete')) {
+      alert(getRoleDeniedMessage('delete categories'));
+      return;
+    }
+
     const confirmDelete = window.confirm(
       'Are you sure you want to delete this category?'
     );
@@ -71,7 +89,8 @@ function Category() {
 
     try {
       const res = await fetch(`${API_URL}/api/Categorys/${id}`, {
-        method: 'DELETE'
+        method: 'DELETE',
+        headers: getAuthHeaders()
       });
 
       const result = await res.json();

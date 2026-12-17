@@ -67,6 +67,9 @@ function Login() {
           'user',
           JSON.stringify(data.user)
         );
+        if (data.token) {
+          localStorage.setItem('token', data.token);
+        }
 
         navigate('/dashboard');
       } else {
@@ -105,6 +108,9 @@ function Login() {
           'user',
           JSON.stringify(data.user)
         );
+        if (data.token) {
+          localStorage.setItem('token', data.token);
+        }
 
         alert(
           `Welcome, ${
@@ -255,7 +261,7 @@ function Login() {
               onError={() => {
                 alert('Google login failed');
               }}
-              width="100%"
+              width="360"
             />
 
           </div>

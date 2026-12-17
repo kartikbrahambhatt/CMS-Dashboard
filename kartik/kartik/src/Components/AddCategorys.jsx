@@ -6,6 +6,11 @@ import {
   FaPlus,
   FaSave
 } from 'react-icons/fa';
+import {
+  getAuthHeaders,
+  getRoleDeniedMessage,
+  hasPermission
+} from '../utils/rbac';
 
 function AddCategory({
   onSubmit,
@@ -32,14 +37,22 @@ function AddCategory({
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    const isEdit = Boolean(existingCategory);
+    if (!hasPermission(isEdit ? 'edit' : 'create')) {
+      alert(
+        getRoleDeniedMessage(
+          isEdit ? 'edit categories' : 'create categories'
+        )
+      );
+      return;
+    }
+
     const trimmedName = categoryName.trim();
 
     if (!trimmedName) {
       alert('Please enter a category name!');
       return;
     }
-
-    const isEdit = Boolean(existingCategory);
 
     const url = isEdit
       ? `${API_URL}/api/Categorys/${existingCategory._id}`
@@ -52,9 +65,9 @@ function AddCategory({
 
       const response = await fetch(url, {
         method,
-        headers: {
+        headers: getAuthHeaders({
           'Content-Type': 'application/json'
-        },
+        }),
         body: JSON.stringify({
           name: trimmedName
         })

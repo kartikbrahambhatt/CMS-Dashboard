@@ -14,6 +14,7 @@ import AddInterview from './Components/AddInterview';
 import AllInterviews from './Components/AllInterviews';
 import AddInsight from './Components/AddInsight';
 import AllInsights from './Components/AllInsights';
+import Users from './Components/Users';
 
 
 
@@ -41,6 +42,7 @@ function App() {
           <Route path="/AllInterviews" element={<AllInterviews />} />
           <Route path="/AddInsight" element={<AddInsight />} />
           <Route path="/AllInsights" element={<AllInsights />} />
+          <Route path="/users" element={<Users />} />
         </Route>
       </Routes>
     </Router>

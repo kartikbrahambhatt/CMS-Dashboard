@@ -46,6 +46,8 @@ function Register() {
         }
       );
 
+      const data = await response.json();
+
       if (response.ok) {
         alert(
           `Thanks ${formData.firstName}, your registration has been completed`
@@ -59,9 +61,10 @@ function Register() {
           password: ''
         });
 
-        navigate('/dashboard');
+        navigate('/');
       } else {
         alert(
+          data.message ||
           'Something went wrong while registering!'
         );
       }

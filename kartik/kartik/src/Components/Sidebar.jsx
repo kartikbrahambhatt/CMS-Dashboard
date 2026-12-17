@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   FaHome,
@@ -13,12 +13,14 @@ import {
   FaAngleDown,
   FaAngleRight,
   FaLightbulb,
-  FaTags
+  FaTags,
+  FaUsersCog
 } from 'react-icons/fa';
 
 import './dashboard.css';
 import ProfileDropdown from './profile';
 import './Sidebar.css';
+import { getAuthHeaders, getAuthToken } from '../utils/rbac';
 
 function Sidebar() {
   const location = useLocation();
@@ -30,6 +32,25 @@ function Sidebar() {
   const [isInterviewOpen, setIsInterviewOpen] = useState(false);
   const [isInsightsOpen, setInsightsOpen] = useState(false);
 
+  useEffect(() => {
+    const syncProfile = async () => {
+      const token = getAuthToken();
+      if (!token) return;
+      try {
+        const res = await fetch(`${process.env.REACT_APP_API_URL}/api/me`, {
+          headers: getAuthHeaders(),
+        });
+        if (res.ok) {
+          const freshUser = await res.json();
+          localStorage.setItem('user', JSON.stringify(freshUser));
+        }
+      } catch (err) {
+        console.error('Failed to sync profile role:', err);
+      }
+    };
+    syncProfile();
+  }, []);
+
   // Close both dropdowns
   const closeDropdowns = () => {
     setIsInterviewOpen(false);
@@ -38,6 +59,7 @@ function Sidebar() {
 
   const handleLogout = () => {
     localStorage.removeItem('user');
+    localStorage.removeItem('token');
     navigate('/');
   };
 
@@ -342,6 +364,25 @@ function Sidebar() {
           </>
         )}
 
+        {/* ================= USER ROLES ================= */}
+
+        <div
+          className={`content-list ${
+            location.pathname === '/users' ? 'active' : ''
+          }`}
+          onClick={() => handleNavigation('/users')}
+        >
+          <li className="menu-item">
+            <NavLink
+              to="/users"
+              onClick={(e) => e.preventDefault()}
+            >
+              <FaUsersCog className="icon" />
+              <span className="list">User Roles</span>
+            </NavLink>
+          </li>
+        </div>
+
         {/* ================= TERMS ================= */}
 
         <div
@@ -370,40 +411,40 @@ function Sidebar() {
 
       <div className="main-content">
 
-        {isDashboard && (
-          <div className="header-container">
+        <div className="header-container">
 
+          {isDashboard && (
             <h1>
               Welcome to our Blog website!
             </h1>
+          )}
 
-            <div className="icon-group">
+          <div className="icon-group">
 
-              <FaBell className="left-icon" />
+            <FaBell className="left-icon" />
 
-              <ProfileDropdown />
+            <ProfileDropdown />
 
-              <div className="logout-wrapper">
+            <div className="logout-wrapper">
 
-                <FaSignInAlt
-                  className="left-icon"
-                  onClick={toggleLogoutDropdown}
-                />
+              <FaSignInAlt
+                className="left-icon"
+                onClick={toggleLogoutDropdown}
+              />
 
-                {showLogout && (
-                  <div className="logout-dropdown">
-                    <button onClick={handleLogout}>
-                      Logout
-                    </button>
-                  </div>
-                )}
-
-              </div>
+              {showLogout && (
+                <div className="logout-dropdown">
+                  <button onClick={handleLogout}>
+                    Logout
+                  </button>
+                </div>
+              )}
 
             </div>
 
           </div>
-        )}
+
+        </div>
 
         <Outlet />
 

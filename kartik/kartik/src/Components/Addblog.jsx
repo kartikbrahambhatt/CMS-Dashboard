@@ -2,6 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Editor } from '@tinymce/tinymce-react';
 import './Addblog.css';
+import {
+  getAuthHeaders,
+  getRoleDeniedMessage,
+  hasPermission
+} from '../utils/rbac';
 
 function AddBlog({ onSubmit, existingBlog }) {
   const [formData, setFormData] = useState({
@@ -42,6 +47,12 @@ function AddBlog({ onSubmit, existingBlog }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
 
+    const action = existingBlog ? 'edit' : 'create';
+    if (!hasPermission(action)) {
+      alert(getRoleDeniedMessage(existingBlog ? 'edit blogs' : 'create blogs'));
+      return;
+    }
+
     const { blogName, blogTitle, description, image } = formData;
 
     if (!blogName || !blogTitle || !description || (!image && !existingBlog)) {
@@ -67,6 +78,7 @@ function AddBlog({ onSubmit, existingBlog }) {
 
       const response = await fetch(url, {
         method,
+        headers: getAuthHeaders(),
         body: data,
       });
 
@@ -86,7 +98,7 @@ function AddBlog({ onSubmit, existingBlog }) {
         onSubmit();
         navigate('/blogs');
       } else {
-        alert(`Error: ${result.error}`);
+        alert(`Error: ${result.message || result.error}`);
       }
     } catch (err) {
       alert('Server error');
@@ -119,7 +131,7 @@ function AddBlog({ onSubmit, existingBlog }) {
       />
       <label className="blogcontent">Blog Description:</label>
       <Editor
-        apiKey="k1qvo3lhodr069d0svk11nwg850yqjt6gmdutf5b6l7ng1of"
+        apiKey={process.env.REACT_APP_TINYMCE_API_KEY}
         init={{
           height: 150, 
           menubar: false,

@@ -1,6 +1,12 @@
 import React, { useState, useEffect } from 'react';
+import DOMPurify from 'dompurify';
 import './AllInsights.css';
 import AddInsight from './AddInsight';
+import {
+  getAuthHeaders,
+  getRoleDeniedMessage,
+  hasPermission
+} from '../utils/rbac';
 
 function AllInsights() {
   const [Insights, setInsights] = useState([]);
@@ -36,16 +42,27 @@ function AllInsights() {
   };
 
   const handleDelete = async (id) => {
+    if (!hasPermission('delete')) {
+      alert(getRoleDeniedMessage('delete insights'));
+      return;
+    }
+
     if (window.confirm('Are you sure to delete?')) {
       try {
         const res = await fetch(
           `${API_URL}/api/Insights/${id}`,
           {
             method: 'DELETE',
+            headers: getAuthHeaders(),
           }
         );
 
-        if (!res.ok) throw new Error('Delete failed');
+        const data = await res.json();
+
+        if (!res.ok) {
+          alert(data.message || data.error || 'Delete failed!');
+          return;
+        }
 
         fetchInsights();
         alert('Insights deleted successfully!');
@@ -67,6 +84,10 @@ function AllInsights() {
   };
 
   const handleEdit = (Insight) => {
+    if (!hasPermission('edit')) {
+      alert(getRoleDeniedMessage('edit insights'));
+      return;
+    }
     setEditInsightData(Insight);
     setSelectedInsight(null);
   };
@@ -123,7 +144,7 @@ function AllInsights() {
 
             <div
               dangerouslySetInnerHTML={{
-                __html: selectedInsight.Description
+                __html: DOMPurify.sanitize(selectedInsight.Description || '')
               }}
             />
 

@@ -7,6 +7,7 @@ import {
   FaCircle
 } from 'react-icons/fa';
 import './profile.css';
+import { formatRoleLabel, getUserRole } from '../utils/rbac';
 
 const ProfileDropdown = () => {
   const [showPopup, setShowPopup] = useState(false);
@@ -121,7 +122,7 @@ const ProfileDropdown = () => {
 
               <div className="profile-role">
                 <FaUserShield />
-                <span>Administrator</span>
+                <span>{formatRoleLabel(getUserRole(userData))}</span>
               </div>
 
             </div>

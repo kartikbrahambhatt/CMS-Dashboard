@@ -11,14 +11,23 @@ const {
 const path = require('path');
 require('dotenv').config({ path: path.join(__dirname, '../.env') });
 
-const GOOGLE_CLIENT_ID =
-  process.env.GOOGLE_CLIENT_ID ||
-  '497310915536-81vumqe1s5h5i1qg35eoboua54s482j4.apps.googleusercontent.com';
+const GOOGLE_CLIENT_IDS = Array.from(
+  new Set(
+    [
+      ...(process.env.GOOGLE_CLIENT_ID || '')
+        .split(',')
+        .map((id) => id.trim())
+        .filter(Boolean),
+      '254165353440-m9586ts99glbnauhe9d02vdblcstte1p.apps.googleusercontent.com',
+      '497310915536-81vumqe1s5h5i1qg35eoboua54s482j4.apps.googleusercontent.com',
+    ]
+  )
+);
 
 const getJwtSecret = () =>
   process.env.JWT_SECRET || 'cms-rbac-jwt-secret-change-in-production';
 
-const client = new OAuth2Client(GOOGLE_CLIENT_ID);
+const client = new OAuth2Client();
 
 const googleLogin = async (req, res) => {
   const { token } = req.body;
@@ -26,7 +35,7 @@ const googleLogin = async (req, res) => {
   try {
     const ticket = await client.verifyIdToken({
       idToken: token,
-      audience: GOOGLE_CLIENT_ID,
+      audience: GOOGLE_CLIENT_IDS,
     });
 
     const payload = ticket.getPayload();

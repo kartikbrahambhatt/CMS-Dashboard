@@ -49,6 +49,13 @@ function Register() {
       const data = await response.json();
 
       if (response.ok) {
+        if (data.user) {
+          localStorage.setItem('user', JSON.stringify(data.user));
+        }
+        if (data.token) {
+          localStorage.setItem('token', data.token);
+        }
+
         alert(
           `Thanks ${formData.firstName}, your registration has been completed`
         );
@@ -61,7 +68,7 @@ function Register() {
           password: ''
         });
 
-        navigate('/');
+        navigate(data.user ? '/dashboard' : '/');
       } else {
         alert(
           data.message ||

@@ -29,13 +29,14 @@ function AllInsights() {
 
   useEffect(() => {
     fetchInsights();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const fetchInsights = async () => {
     try {
-      const res = await fetch(`${API_URL}/api/Insights`);
+      const res = await fetch(`${API_URL}/api/insights`);
       const data = await res.json();
-      setInsights(data);
+      setInsights(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error('Error fetching insights:', error);
     }
@@ -50,7 +51,7 @@ function AllInsights() {
     if (window.confirm('Are you sure to delete?')) {
       try {
         const res = await fetch(
-          `${API_URL}/api/Insights/${id}`,
+          `${API_URL}/api/insights/${id}`,
           {
             method: 'DELETE',
             headers: getAuthHeaders(),

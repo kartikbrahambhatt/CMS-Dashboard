@@ -9,18 +9,18 @@ function Blogs() {
   const API_BASE_URL = import.meta.env.VITE_DATABASE_URL;
 
   useEffect(() => {
-    fetchBlogs();
-  }, []);
+    const fetchBlogs = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/blogs`);
+        const data = await res.json();
+        setBlogs(Array.isArray(data) ? data : []);
+      } catch (error) {
+        console.error("Error fetching blogs:", error);
+      }
+    };
 
-  const fetchBlogs = async () => {
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/blogs`);
-      const data = await res.json();
-      setBlogs(data);
-    } catch (error) {
-      console.error("Error fetching blogs:", error);
-    }
-  };
+    fetchBlogs();
+  }, [API_BASE_URL]);
 
   // Handles both old local images and new Cloudinary images
   const getImageUrl = (image) => {

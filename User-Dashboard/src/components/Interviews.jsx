@@ -9,18 +9,18 @@ function InterviewsViewOnly() {
   const API_BASE_URL = import.meta.env.VITE_DATABASE_URL;
 
   useEffect(() => {
-    fetchInterviews();
-  }, []);
+    const fetchInterviews = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/interviews`);
+        const data = await res.json();
+        setInterviews(Array.isArray(data) ? data : []);
+      } catch (error) {
+        console.error("Error fetching interviews:", error);
+      }
+    };
 
-  const fetchInterviews = async () => {
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/interviews`);
-      const data = await res.json();
-      setInterviews(data);
-    } catch (error) {
-      console.error("Error fetching interviews:", error);
-    }
-  };
+    fetchInterviews();
+  }, [API_BASE_URL]);
 
   const handleView = (interview) => {
     setSelectedInterview(interview);

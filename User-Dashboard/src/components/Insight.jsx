@@ -9,18 +9,18 @@ function InsightsViewOnly() {
   const API_BASE_URL = import.meta.env.VITE_DATABASE_URL;
 
   useEffect(() => {
-    fetchInsights();
-  }, []);
+    const fetchInsights = async () => {
+      try {
+        const res = await fetch(`${API_BASE_URL}/api/insights`);
+        const data = await res.json();
+        setInsights(Array.isArray(data) ? data : []);
+      } catch (error) {
+        console.error("Error fetching insights:", error);
+      }
+    };
 
-  const fetchInsights = async () => {
-    try {
-      const res = await fetch(`${API_BASE_URL}/api/insights`);
-      const data = await res.json();
-      setInsights(data);
-    } catch (error) {
-      console.error("Error fetching insights:", error);
-    }
-  };
+    fetchInsights();
+  }, [API_BASE_URL]);
 
   const handleView = (insight) => {
     setSelectedInsight(insight);

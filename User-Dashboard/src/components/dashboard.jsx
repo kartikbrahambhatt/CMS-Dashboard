@@ -19,7 +19,7 @@ function Dashboard() {
         <div className="flex items-center gap-4 w-full md:w-auto justify-between md:justify-start">
           <div className="text-xl font-bold text-blue-700">
             <img
-              src="../../A.png"
+              src="/A.png"
               alt="Dashboard Icon"
               className="w-auto h-10"
             />
@@ -78,12 +78,24 @@ function Dashboard() {
             </>
           ) : (
             <>
-              <img
-                src={user.picture}
-                alt="profile"
-                className="w-10 h-10 rounded-full cursor-pointer"
-                onClick={() => setShowProfilePopup((prev) => !prev)}
-              />
+              {user.picture ? (
+                <img
+                  src={user.picture}
+                  alt="profile"
+                  referrerPolicy="no-referrer"
+                  className="w-10 h-10 rounded-full cursor-pointer"
+                  onClick={() => setShowProfilePopup((prev) => !prev)}
+                />
+              ) : (
+                <button
+                  type="button"
+                  onClick={() => setShowProfilePopup((prev) => !prev)}
+                  className="w-10 h-10 rounded-full bg-gray-200 flex items-center justify-center text-gray-600 font-semibold cursor-pointer"
+                  aria-label="Open profile"
+                >
+                  {(user.firstName?.[0] || user.email?.[0] || "U").toUpperCase()}
+                </button>
+              )}
               {showProfilePopup && (
                 <div className="absolute top-full right-0 mt-2 z-50">
                   <ProfilePopup onClose={() => setShowProfilePopup(false)} />

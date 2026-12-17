@@ -11,7 +11,10 @@ function BlogSlider() {
   useEffect(() => {
     fetch(`${API_BASE_URL}/api/blogs`)
       .then((res) => res.json())
-      .then((data) => setBlogs([...data, ...data]))
+      .then((data) => {
+        const list = Array.isArray(data) ? data : [];
+        setBlogs(list.length > 0 ? [...list, ...list] : []);
+      })
       .catch((err) => {
         toast.error('Failed to fetch blogs');
         console.error(err);

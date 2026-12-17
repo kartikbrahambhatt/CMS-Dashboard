@@ -52,7 +52,7 @@ function AllInterviews() {
       }
 
       const data = await res.json();
-      setInterviews(data);
+      setInterviews(Array.isArray(data) ? data : []);
     } catch (error) {
       console.error('Error fetching interviews:', error);
     } finally {
@@ -138,17 +138,6 @@ function AllInterviews() {
       console.error('Delete error:', error);
       alert('Delete failed!');
     }
-  };
-
-  const stripHtml = (html) => {
-    if (!html) return '';
-
-    const doc = new DOMParser().parseFromString(
-      DOMPurify.sanitize(html),
-      'text/html'
-    );
-
-    return doc.body.textContent || '';
   };
 
   return (

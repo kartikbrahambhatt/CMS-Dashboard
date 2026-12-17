@@ -11,6 +11,18 @@ const addInterview = async (req, res) => {
       CompanyURL
     } = req.body;
 
+    if (
+      !Name?.trim() ||
+      !CompanyName?.trim() ||
+      !Description?.trim() ||
+      !Position?.trim() ||
+      !CompanyURL?.trim()
+    ) {
+      return res.status(400).json({
+        message: 'Name, CompanyName, Description, Position, and CompanyURL are required'
+      });
+    }
+
     let Image = null;
 
     if (req.file) {
@@ -75,6 +87,18 @@ const editInterview = async (req, res) => {
       CompanyURL
     } = req.body;
 
+    if (
+      !Name?.trim() ||
+      !CompanyName?.trim() ||
+      !Description?.trim() ||
+      !Position?.trim() ||
+      !CompanyURL?.trim()
+    ) {
+      return res.status(400).json({
+        message: 'Name, CompanyName, Description, Position, and CompanyURL are required'
+      });
+    }
+
     const existingInterview = await AddInterview.findById(id);
 
     if (!existingInterview) {
@@ -89,6 +113,7 @@ const editInterview = async (req, res) => {
       updatedImage = cloudinary.url(req.file.path, {
         secure: true
       });
+      await cloudinary.destroyCloudinaryImage(existingInterview.Image);
     }
 
     const updatedData = {
@@ -134,6 +159,7 @@ const deleteInterview = async (req, res) => {
     }
 
     await AddInterview.findByIdAndDelete(id);
+    await cloudinary.destroyCloudinaryImage(interview.Image);
 
     res.status(200).json({
       message: 'Interview deleted successfully'

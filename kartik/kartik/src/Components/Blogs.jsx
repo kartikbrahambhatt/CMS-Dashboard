@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import DOMPurify from 'dompurify';
 import {
   FaPlus,
   FaEdit,
@@ -54,11 +55,16 @@ function Blogs() {
   const stripAllTags = (html) => {
     if (!html) return '';
 
-    return html.replace(/<[^>]*>/g, '');
+    const doc = new DOMParser().parseFromString(
+      DOMPurify.sanitize(html),
+      'text/html'
+    );
+    return doc.body.textContent || '';
   };
 
   useEffect(() => {
     fetchBlogs();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleAddBlog = () => {
@@ -277,9 +283,12 @@ function Blogs() {
 
               <div className="detail-divider"></div>
 
-              <div className="detail-description">
-                {stripAllTags(viewBlog.description)}
-              </div>
+              <div
+                className="detail-description"
+                dangerouslySetInnerHTML={{
+                  __html: DOMPurify.sanitize(viewBlog.description || '')
+                }}
+              />
 
               <div className="detail-footer">
                 <span>

@@ -76,6 +76,7 @@ exports.deleteBlog = async (req, res) => {
     }
 
     await AddBlog.findByIdAndDelete(id);
+    await cloudinary.destroyCloudinaryImage(blogToDelete.image);
 
     res.status(200).json({
       message: 'Blog deleted successfully'
@@ -96,6 +97,12 @@ exports.updateBlog = async (req, res) => {
     const { id } = req.params;
     const { blogName, blogTitle, description } = req.body;
 
+    if (!blogName || !blogTitle || !description) {
+      return res.status(400).json({
+        error: 'All fields are required'
+      });
+    }
+
     const existingBlog = await AddBlog.findById(id);
 
     if (!existingBlog) {
@@ -110,6 +117,7 @@ exports.updateBlog = async (req, res) => {
       updatedImage = cloudinary.url(req.file.path, {
         secure: true
       });
+      await cloudinary.destroyCloudinaryImage(existingBlog.image);
     }
 
     const updatedData = {

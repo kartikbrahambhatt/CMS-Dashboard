@@ -16,21 +16,21 @@ import {
   hasPermission
 } from '../utils/rbac';
 
+const initialInsightFormState = {
+  AuthorName: '',
+  Title: '',
+  Heading: '',
+  Description: '',
+  Image: null,
+  Category: ''
+};
+
 function AddInsight({
   existingInsight,
   onInsightSubmit,
   onCancel
 }) {
-  const initialFormState = {
-    AuthorName: '',
-    Title: '',
-    Heading: '',
-    Description: '',
-    Image: null,
-    Category: ''
-  };
-
-  const [formData, setFormData] = useState(initialFormState);
+  const [formData, setFormData] = useState(initialInsightFormState);
   const [categories, setCategories] = useState([]);
   const [editorHtmlContent, setEditorHtmlContent] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -77,7 +77,7 @@ function AddInsight({
         existingInsight.Description || ''
       );
     } else {
-      setFormData(initialFormState);
+      setFormData(initialInsightFormState);
       setEditorHtmlContent('');
     }
 

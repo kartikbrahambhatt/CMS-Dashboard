@@ -36,9 +36,9 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/blogs" element={<Blogs />} />
-          <Route path="/Categorys" element={<Categorys />} />
+          <Route path="/categorys" element={<Categorys />} />
           <Route path="/terms" element={<Terms />} />
-          <Route path="/ADDInterview" element={<AddInterview />} />
+          <Route path="/AddInterview" element={<AddInterview />} />
           <Route path="/AllInterviews" element={<AllInterviews />} />
           <Route path="/AddInsight" element={<AddInsight />} />
           <Route path="/AllInsights" element={<AllInsights />} />

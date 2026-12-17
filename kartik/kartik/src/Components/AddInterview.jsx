@@ -17,21 +17,21 @@ import {
   hasPermission
 } from '../utils/rbac';
 
+const initialInterviewFormState = {
+  Name: '',
+  CompanyName: '',
+  Description: '',
+  Image: null,
+  Position: '',
+  CompanyURL: ''
+};
+
 function AddInterview({
   existingInterview,
   onInterviewSubmit,
   onCancel
 }) {
-  const initialFormState = {
-    Name: '',
-    CompanyName: '',
-    Description: '',
-    Image: null,
-    Position: '',
-    CompanyURL: ''
-  };
-
-  const [formData, setFormData] = useState(initialFormState);
+  const [formData, setFormData] = useState(initialInterviewFormState);
   const [editorHtmlContent, setEditorHtmlContent] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -52,7 +52,7 @@ function AddInterview({
         existingInterview.Description || ''
       );
     } else {
-      setFormData(initialFormState);
+      setFormData(initialInterviewFormState);
       setEditorHtmlContent('');
     }
 

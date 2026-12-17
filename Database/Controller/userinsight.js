@@ -11,6 +11,12 @@ const addInsight = async (req, res) => {
       Category
     } = req.body;
 
+    if (!AuthorName?.trim() || !Title?.trim() || !Heading?.trim() || !Description?.trim()) {
+      return res.status(400).json({
+        message: 'AuthorName, Title, Heading, and Description are required'
+      });
+    }
+
     let Image = null;
 
     if (req.file) {
@@ -75,6 +81,12 @@ const editInsight = async (req, res) => {
       Category
     } = req.body;
 
+    if (!AuthorName?.trim() || !Title?.trim() || !Heading?.trim() || !Description?.trim()) {
+      return res.status(400).json({
+        message: 'AuthorName, Title, Heading, and Description are required'
+      });
+    }
+
     const existingInsight = await AddInsight.findById(id);
 
     if (!existingInsight) {
@@ -89,6 +101,7 @@ const editInsight = async (req, res) => {
       updatedImage = cloudinary.url(req.file.path, {
         secure: true
       });
+      await cloudinary.destroyCloudinaryImage(existingInsight.Image);
     }
 
     const updatedData = {
@@ -134,6 +147,7 @@ const deleteInsight = async (req, res) => {
     }
 
     await AddInsight.findByIdAndDelete(id);
+    await cloudinary.destroyCloudinaryImage(insight.Image);
 
     res.status(200).json({
       message: 'Insight deleted successfully'

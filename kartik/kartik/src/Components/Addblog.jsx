@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Editor } from '@tinymce/tinymce-react';
 import './Addblog.css';
@@ -8,12 +8,18 @@ import {
   hasPermission
 } from '../utils/rbac';
 
+const initialBlogFormState = {
+  blogName: '',
+  blogTitle: '',
+  description: '',
+  image: null,
+};
+
 function AddBlog({ onSubmit, existingBlog }) {
-  const [formData, setFormData] = useState({
-    blogName: '', blogTitle: '', description: '', image: null,
-  });
+  const [formData, setFormData] = useState(initialBlogFormState);
 
   const [editorHtmlContent, setEditorHtmlContent] = useState('');
+  const fileInputRef = useRef(null);
 
   const navigate = useNavigate();
 
@@ -26,6 +32,12 @@ function AddBlog({ onSubmit, existingBlog }) {
         image: null,
       });
       setEditorHtmlContent(existingBlog.description || '');
+    } else {
+      setFormData(initialBlogFormState);
+      setEditorHtmlContent('');
+    }
+    if (fileInputRef.current) {
+      fileInputRef.current.value = '';
     }
   }, [existingBlog]);
 
@@ -86,14 +98,11 @@ function AddBlog({ onSubmit, existingBlog }) {
 
       if (response.ok) {
         alert(existingBlog ? 'Blog updated successfully!' : 'Blog added successfully!');
-        setFormData({
-          blogName: '',
-          blogTitle: '',
-          description: '',
-          image: null,
-        });
+        setFormData(initialBlogFormState);
         setEditorHtmlContent('');
-        document.getElementById('imageInput').value = '';
+        if (fileInputRef.current) {
+          fileInputRef.current.value = '';
+        }
 
         onSubmit();
         navigate('/blogs');
@@ -155,6 +164,7 @@ function AddBlog({ onSubmit, existingBlog }) {
         name="image"
         accept="image/*"
         onChange={handleChange}
+        ref={fileInputRef}
         required={!existingBlog}
       />
 

@@ -43,13 +43,17 @@ function Sidebar() {
         if (res.ok) {
           const freshUser = await res.json();
           localStorage.setItem('user', JSON.stringify(freshUser));
+        } else if (res.status === 401) {
+          localStorage.removeItem('user');
+          localStorage.removeItem('token');
+          navigate('/');
         }
       } catch (err) {
         console.error('Failed to sync profile role:', err);
       }
     };
     syncProfile();
-  }, []);
+  }, [navigate]);
 
   // Close both dropdowns
   const closeDropdowns = () => {

@@ -15,6 +15,7 @@ app.use(cors({
     'http://localhost:5173',
     'https://user-dashboard-iota-eight.vercel.app',
     'https://admin-dashboard-two-phi-53.vercel.app',
+    'https://admin-dashboard-six-flame-41.vercel.app',
     'https://database-bg72.onrender.com'
   ],
   credentials: true,

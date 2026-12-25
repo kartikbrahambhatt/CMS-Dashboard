@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   FaUser,
-  FaPhone,
+  FaPhoneAlt,
   FaEnvelope,
   FaLock,
   FaUserPlus,
@@ -182,7 +182,7 @@ function Register() {
 
             <div className="auth-input-wrapper">
 
-              <FaPhone />
+              <FaPhoneAlt />
 
               <input
                 id="phone"

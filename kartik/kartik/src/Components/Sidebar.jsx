@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { NavLink, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import {
   FaHome,
-  FaPhone,
+  FaPhoneAlt,
   FaPencilAlt,
   FaFileContract,
   FaBell,
@@ -134,7 +134,7 @@ function Sidebar() {
               to="/contact"
               onClick={(e) => e.preventDefault()}
             >
-              <FaPhone className="icon" />
+              <FaPhoneAlt className="icon" />
               <span className="list">Contact Us</span>
             </NavLink>
           </li>

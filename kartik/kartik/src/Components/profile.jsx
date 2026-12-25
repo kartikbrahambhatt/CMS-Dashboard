@@ -2,7 +2,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import {
   FaUser,
   FaEnvelope,
-  FaPhone,
+  FaPhoneAlt,
   FaUserShield,
   FaCircle
 } from 'react-icons/fa';
@@ -159,7 +159,7 @@ const ProfileDropdown = () => {
               <div className="profile-detail">
 
                 <div className="detail-icon">
-                  <FaPhone />
+                  <FaPhoneAlt />
                 </div>
 
                 <div className="detail-content">

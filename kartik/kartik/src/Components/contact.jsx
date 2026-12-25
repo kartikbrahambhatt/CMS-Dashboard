@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import {
   FaEnvelope,
-  FaPhone,
+  FaPhoneAlt,
   FaUser,
   FaPaperPlane,
   FaCheckCircle,
@@ -153,7 +153,7 @@ function Contact() {
               <span>Email</span>
 
               <p>
-                Support@blog.com
+                kartikbrahambhatt08@gmail.com
               </p>
             </div>
 
@@ -165,14 +165,14 @@ function Contact() {
           <div className="contact-info-item">
 
             <div className="contact-info-icon">
-              <FaPhone />
+              <FaPhoneAlt />
             </div>
 
             <div>
               <span>Phone</span>
 
               <p>
-                Available during working hours
+                +91 8949175526
               </p>
             </div>
 
@@ -297,7 +297,7 @@ function Contact() {
             <div className="form-group">
 
               <label htmlFor="phone">
-                <FaPhone />
+                <FaPhoneAlt />
                 Phone Number
               </label>
 
